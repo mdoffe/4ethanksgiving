@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le prétérite · 4e</title>
+<style>
+:root{--bg:#faf6ef;--card:#fff;--tx:#2b2118;--mut:#6f6254;--ac:#c4521a;--on:#fff;--ok:#2e7d32;--ko:#c62828;--bd:#e4d9c8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--card:#2a231b;--tx:#f3ebdd;--mut:#b5a792;--ac:#ef8a52;--on:#1d1812;--ok:#81c784;--ko:#ef9a9a;--bd:#43382b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1812;--card:#2a231b;--tx:#f3ebdd;--mut:#b5a792;--ac:#ef8a52;--on:#1d1812;--ok:#81c784;--ko:#ef9a9a;--bd:#43382b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+h1{margin:.2em 0 0;font-size:2rem}h2{margin:.3em 0}
+.mut,small{color:var(--mut)}
+button{font:inherit;cursor:pointer;color:inherit}
+.big{display:block;width:100%;margin:10px 0;padding:14px 16px;border:0;border-radius:14px;background:var(--ac);color:var(--on);font-weight:700;text-align:left}
+.big small{display:block;font-weight:400;color:inherit;opacity:.85}
+.big.alt,.sec{background:var(--card);color:var(--tx);border:2px solid var(--ac)}
+.lnk{background:none;border:0;color:var(--ac);padding:6px 0;text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-top:8px}
+.lab{margin:0;color:var(--mut);font-size:.9rem}.fr{font-size:1.3rem;font-weight:600;margin:.3em 0 .8em}
+.opt{display:block;width:100%;margin:8px 0;padding:12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);text-align:left}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--card))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 20%,var(--card))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:46px;margin:8px 0;padding:6px;border-radius:12px}
+#an{border:2px dashed var(--bd)}
+.chip{padding:8px 12px;border:2px solid var(--ac);border-radius:10px;background:var(--card)}
+input[type=text],#in{width:100%;box-sizing:border-box;padding:12px;font:inherit;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);margin:6px 0}
+.gap{font-size:1.15rem;margin:.2em 0}
+#fb{margin-top:10px}.good{color:var(--ok);font-weight:700}.bad{color:var(--ko);font-weight:700}
+#hint{margin-top:6px;padding:8px 12px;border-left:4px solid var(--ac);background:var(--bg);display:none}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:10px 0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.pills label span{display:block;padding:8px 12px;border:2px solid var(--bd);border-radius:20px}
+.pills input{position:absolute;opacity:0}.pills input:checked+span{border-color:var(--ac);background:var(--ac);color:var(--on)}
+.score{font-size:3rem;font-weight:800;margin:.1em 0}
+.voc{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:6px}
+.fcard{min-height:160px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;user-select:none}.big2{font-size:1.9rem!important}
+.row2{display:flex;gap:10px}.row2 .big{text-align:center}
+.xp{margin:8px 0}.xpt{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:.9rem}.xpb{height:12px;border-radius:8px;background:var(--bd);overflow:hidden}.xpb i{display:block;height:100%;background:var(--ac);border-radius:8px;transition:width .6s}.pq{height:6px;margin:6px 0}
+textarea{width:100%;box-sizing:border-box;min-height:120px;font:inherit;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);padding:8px;margin-top:8px}.bl{margin:2px 0}
+.box{display:inline-block;min-width:70px;padding:4px 10px;margin:4px;border:3px solid;border-radius:8px;text-align:center;background:var(--card)}
+.box small{display:block;font-size:.65rem;font-weight:700}
+.box.su{background:color-mix(in srgb,#15803d 22%,var(--card));border-color:#15803d}.box.be{background:color-mix(in srgb,#1d5fd1 22%,var(--card));border-color:#1d5fd1}
+.box.vb{background:color-mix(in srgb,#b45309 22%,var(--card));border-color:#b45309}.box.ax{background:color-mix(in srgb,#7c3aed 22%,var(--card));border-color:#7c3aed}.box.co{background:color-mix(in srgb,#4a5d6e 22%,var(--card));border-color:#4a5d6e}
+.fb{border-left:8px solid;padding:8px 12px;margin-top:10px;border-radius:6px}
+.fg{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}.fx{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 15%,var(--card))}
+table{border-collapse:collapse;width:100%;font-size:.85rem;margin:8px 0}td,th{border:2px solid var(--bd);padding:4px 8px;text-align:left}
+.hist{display:flex;align-items:flex-end;gap:6px;height:60px}.hist i{width:18px;background:var(--ac);border-radius:4px 4px 0 0}
+button:focus-visible,input:focus-visible{outline:4px solid #f5a524;outline-offset:2px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s),rnd=a=>a[Math.random()*a.length|0],cap=s=>s[0].toUpperCase()+s.slice(1),P=s=>s.split('|');
+const sh=a=>{a=[...a];for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SUB=[['I','je'],['you','tu'],['he','il'],['she','elle',1],['we','nous',0,1],['they','ils',0,1],['my brother','mon frère'],['my sister','ma sœur',1],['my friends','mes amis',0,1],['Tom','Tom'],['Emma','Emma',1],['my parents','mes parents',0,1],['the Pilgrims','les pèlerins',0,1],['the settlers','les colons',0,1],['the Native Americans','les Amérindiens',0,1]];
+const PI=[0,1,2,3,4,5,2,3,5,2,3,5,5,5,5];
+const AV=['ai','as','a','a','avons','ont'],ET=['suis','es','est','est','sommes','sont'],IM=['étais','étais','était','était','étions','étaient'];
+const vow=/^[aeiouyéèêh]/i;
+const mkV=(rows,irr)=>rows.map(r=>{const[b,p,pp,ce,cf,g]=P(r);return{k:'v',b,p,pp:pp.replace('*',''),x:pp.includes('*')?'e':'a',ce,cf,g,irr}});
+const R=mkV(['hunt|hunted|chassé|in the forest|dans la forêt|h','fish|fished|pêché|near the ship|près du bateau|h','celebrate|celebrated|fêté|Thanksgiving with my family|Thanksgiving avec ma famille','want|wanted|voulu|a big feast|un grand festin','travel|traveled|voyagé|by ship last spring|en bateau au printemps dernier|h','start|started|commencé|the meal at six|le repas à six heures','cook|cooked|cuisiné|the green beans yesterday|les haricots verts hier','play|played|joué|football with my friends|au foot avec mes amis','watch|watched|regardé|a film last night|un film hier soir','visit|visited|visité|my grandparents last summer|mes grands-parents l’été dernier','help|helped|aidé|the settlers in spring|les colons au printemps|n','walk|walked|marché|on the beach yesterday|sur la plage hier','listen|listened|écouté|to music in my room|de la musique dans ma chambre','stay|stayed|resté*|at my cousin’s house|chez mon cousin','like|liked|aimé|the cranberry sauce|la sauce aux canneberges','love|loved|adoré|the sweet potatoes|les patates douces','enjoy|enjoyed|apprécié|the feast|le festin','talk|talked|parlé|to the Native Americans|aux Amérindiens','clean|cleaned|nettoyé|my room on Saturday|ma chambre samedi','call|called|appelé|my grandmother last night|ma grand-mère hier soir','wait|waited|attendu|for the bus|le bus','open|opened|ouvert|the window|la fenêtre','dance|danced|dansé|at the party|à la fête','work|worked|travaillé|in the garden|dans le jardin','arrive|arrived|arrivé*|late at school|en retard à l’école','return|returned|rentré*|home after the feast|à la maison après le festin','ask|asked|demandé|a question about the journey|une question sur le voyage','try|tried|essayé|the gravy|la sauce au jus de viande','learn|learned|appris|new words about Thanksgiving|de nouveaux mots sur Thanksgiving'],0);
+const I=mkV(['eat|ate|mangé|turkey and cranberry sauce|de la dinde et de la sauce aux canneberges','go|went|allé*|to church on Sunday|à l’église dimanche','make|made|fait|mashed potatoes|de la purée','make|made|fait|some gravy|de la sauce au jus de viande','have|had|eu|a good harvest|une bonne récolte|h','see|saw|vu|a ship in the port|un bateau dans le port|h','buy|bought|acheté|corn and sweet potatoes|du maïs et des patates douces','buy|bought|acheté|food for the feast|de la nourriture pour le festin','drink|drank|bu|orange juice at breakfast|du jus d’orange au petit-déjeuner','take|took|pris|a photo of the church|une photo de l’église','meet|met|rencontré|the Native Americans|les Amérindiens|h','write|wrote|écrit|a letter to my cousin|une lettre à mon cousin','come|came|venu*|to my house for the meal|chez moi pour le repas','become|became|devenu*|tired after the journey|fatigué{a} après le voyage','begin|began|commencé|to cook at five|à cuisiner à cinq heures','read|read|lu|a book about the settlers|un livre sur les colons','sleep|slept|dormi|at my cousin’s house|chez mon cousin','swim|swam|nagé|in the sea last summer|dans la mer l’été dernier','give|gave|donné|a gift to my sister|un cadeau à ma sœur','get|got|reçu|a postcard from Spain|une carte postale d’Espagne','find|found|trouvé|a nice restaurant|un bon restaurant','say|said|dit|hello to the settlers|bonjour aux colons|n','send|sent|envoyé|a message to my friend|un message à mon ami','lose|lost|perdu|my phone at the beach|mon téléphone à la plage','sing|sang|chanté|a song at the party|une chanson à la fête','run|ran|couru|in the park yesterday|dans le parc hier','speak|spoke|parlé|English with a tourist|anglais avec un touriste','leave|left|parti*|home at eight|de la maison à huit heures','wear|wore|porté|a blue T-shirt|un T-shirt bleu','win|won|gagné|the match on Saturday|le match samedi','fly|flew|pris|to Boston|l’avion pour Boston','eat|ate|mangé|pizza on holiday|de la pizza en vacances'],1);
+const B=['at home yesterday|à la maison hier','in the kitchen|dans la cuisine','tired after the journey|fatigué{a} après le voyage','happy at the feast|content{a} au festin','at church on Sunday|à l’église dimanche','on the ship last spring|sur le bateau au printemps dernier|h','late for the meal|en retard pour le repas','in Paris last summer|à Paris l’été dernier','hungry at six|affamé{a} à six heures','with my cousins|avec mes cousins','at the cinema with my friends|au cinéma avec mes amis','ready for the party|prêt{a} pour la fête','surprised by the gift|surpris{a} par le cadeau','absent yesterday|absent{a} hier','excited about the trip|ravi{a} du voyage','at the beach in July|à la plage en juillet','on holiday in Spain|en vacances en Espagne','in the garden after lunch|dans le jardin après le déjeuner','at school on Monday|à l’école lundi','at the party last night|à la fête hier soir','in the car for two hours|dans la voiture pendant deux heures'].map(r=>{const[ce,cf,g]=P(r);return{k:'b',b:'be',p:'was / were',ce,cf,g,irr:2}});
+const GL=['dinde|la dinde|turkey','bateau|un bateau|a ship','haricots verts|les haricots verts|green beans','amérindien|les Amérindiens|Native Americans','maïs|le maïs|corn','pêch|pêcher|fish','église|une église|church','printemps|le printemps|spring','colon|un colon|a settler','chass|chasser|hunt','festin|un festin|a feast','purée|la purée|mashed potatoes','fêt|fêter|celebrate','voul|vouloir|want','récolte|une récolte|a harvest','nourriture|la nourriture|food','voyag|voyager / un voyage|travel / a journey','commenc|commencer|begin / start','patate|une patate douce|a sweet potato','deven|devenir|become','canneberge|la sauce aux canneberges|cranberry sauce','jus de viande|la sauce au jus de viande|gravy','repas|un repas|a meal'].map(P);
+
+[...R,...I,...B].forEach((x,i)=>x.id=i);
+const ag=(si,s)=>s.replace(/\{a\}/g,(SUB[si][2]?'e':'')+(SUB[si][3]?'s':''));
+const pres=(b,si)=>[2,3].includes(PI[si])?(b=='have'?'has':/[^aeiou]y$/.test(b)?b.slice(0,-1)+'ies':/(s|sh|ch|x|o)$/.test(b)?b+'es':b+'s'):b;
+const fx=(s,si)=>{const p=PI[si],L='(?<![A-Za-z\u00c0-\u00ff])',E='(?![A-Za-z\u00c0-\u00ff])';return s.replace(new RegExp(L+'mon'+E,'g'),['mon','ton','son','son','notre','leur'][p]).replace(new RegExp(L+'ma'+E,'g'),['ma','ta','sa','sa','notre','leur'][p]).replace(new RegExp(L+'mes'+E,'g'),['mes','tes','ses','ses','nos','leurs'][p]).replace(new RegExp('chez moi'+E,'g'),'chez '+['moi','toi','lui','elle','nous','eux'][p])};
+function gen(it,si,f){const S=SUB[si][0],fs=SUB[si][1],be=it.k=='b',aux=be?IM[PI[si]]:it.x=='e'?ET[PI[si]]:AV[PI[si]];
+const tail=ag(si,(be?'':it.pp+(it.x=='e'?'{a}':'')+' ')+fx(it.cf,si)),sj=fs=='je'&&vow.test(aux)?'j’':fs+' ';
+const fr=f=='a'?cap(sj+aux+' '+tail)+'.':f=='n'?cap(fs+' '+(vow.test(aux)?'n’':'ne ')+aux+' pas '+tail)+'.':(vow.test(fs)?'Est-ce qu’':'Est-ce que ')+sj+aux+' '+tail+' ?';
+const w=[0,2,3].includes(PI[si])?'was':'were',c=it.ce.replace(/\bmy\b/g,['my','your','his','her','our','their'][PI[si]]);let en,ga;
+if(be){en=f=='a'?`${S} ${w} ${c}.`:f=='n'?`${S} ${w}n’t ${c}.`:`${w} ${S} ${c}?`;ga=f=='a'?w:w+'n’t'}
+else{en=f=='a'?`${S} ${it.p} ${c}.`:f=='n'?`${S} didn’t ${it.b} ${c}.`:`Did ${S} ${it.b} ${c}?`;ga=f=='a'?it.p:'didn’t '+it.b}
+en=cap(en);if(f=='i')ga=en.split(' ')[0];
+return{it,si,f,fr,c,w,en,ga,gp:f=='i'?'____ '+en.slice(en.indexOf(' ')+1):`${cap(S)} ____ (${it.b}) ${c}.`}}
+function bad(q){const{it,si,f,w}=q,S=SUB[si][0],c=q.c,b=it.b,p=it.p,t3=[2,3].includes(PI[si]);let r;
+if(it.k=='b'){const o=w=='was'?'were':'was',pr=['am','are','is','is','are','are'][PI[si]];
+r=f=='a'?[`${S} ${o} ${c}.`,`${S} ${pr} ${c}.`]:f=='n'?[`${S} ${o}n’t ${c}.`,`${S} didn’t ${w} ${c}.`]:[`${o} ${S} ${c}?`,`Did ${S} ${w} ${c}?`]}
+else{r=f=='a'?[`${S} ${pres(b,si)} ${c}.`,`${S} did ${p} ${c}.`,`${S} will ${b} ${c}.`]:f=='n'?[`${S} didn’t ${p} ${c}.`,`${S} ${t3?'doesn’t':'don’t'} ${b} ${c}.`,`${S} won’t ${b} ${c}.`]:[`Did ${S} ${p} ${c}?`,`${t3?'Does':'Do'} ${S} ${b} ${c}?`,`Will ${S} ${b} ${c}?`];
+if(q.conf)r.unshift(f=='a'?`${S} ${w} ${b} ${c}.`:f=='n'?`${S} ${w}n’t ${b} ${c}.`:`${cap(w)} ${S} ${b} ${c}?`)}
+return[...new Set(r.map(cap))].filter(x=>x!=q.en).slice(0,2)}
+const kindFor=(lv,i)=>lv==1?'q':lv==2?'r':(i%2?'f':'g');
+function mkq(it,f,k,conf){const q=gen(it,rnd(it.g=='h'?[5,12,13]:it.g=='n'?[14]:[0,1,2,3,4,5,6,7,8,9,10,11]),f);q.k=k;q.gap=k=='g';q.conf=conf;q.bad=bad(q);return q}
+const norm=s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/n't\b/g,' not').replace(/\bmovie\b/g,'film').replace(/\bsoccer\b/g,'football').replace(/\btravelled\b/g,'traveled').replace(/\bbegan\b/g,'started').replace(/\bbegin\b/g,'start').replace(/\bpicture\b/g,'photo').replace(/\blearnt\b/g,'learned').replace(/[.,?!]/g,'').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]==b[j-1]?0:1));p=t}}return d[b.length]};
+
+/* ===== ERREURS PRÉVISIBLES : [indice, règle, astuce, exemples] ===== */
+const EXP={
+beDid:['Regarde bien le verbe be : a-t-il besoin de did ?','Avec be au prétérit, on n’utilise jamais did / didn’t. Question : on inverse was / were et le sujet. Négation : on ajoute not (wasn’t / weren’t).','Be travaille seul : pas de did !','Were you late? · He wasn’t at home.'],
+beWW:['Was ou were ? Regarde le sujet.','Was va avec I, he, she et les prénoms. Were va avec you, we, they et les pluriels.','I / he / she → was ; you / we / they → were.','I was tired. · They were late.'],
+beNot:['Il manque un petit mot pour dire non.','Avec be, la négation se fait avec wasn’t / weren’t (was not / were not).','was + not = wasn’t ; were + not = weren’t.','She wasn’t at home. · We weren’t late.'],
+beQ:['Une question avec be commence par was ou were.','Pour poser une question avec be, on inverse : Was / Were + sujet + complément ?','Question avec be : was / were d’abord !','Was he at home? · Were they happy?'],
+noDid:['Il manque un petit mot, ou ce n’est pas le bon.','Avec les autres verbes, on utilise did pour poser une question et didn’t pour nier, pour tous les sujets. Pas de don’t, doesn’t ni won’t au prétérit.','Question → Did ; négation → didn’t, pour tout le monde !','Did she play? · She didn’t play.'],
+doBase:['Après did / didn’t, regarde le verbe : est-il à la base ?','Après did et didn’t, le verbe reste à la base (sans -ed, sans forme irrégulière) : le passé est déjà porté par did.','Did porte le passé, le verbe reste léger !','Did you watch a film? · He didn’t go to church.'],
+didAff:['À l’affirmative, as-tu besoin de did ?','À l’affirmative, il n’y a pas de did : on met directement le verbe au prétérit.','Affirmative : pas de did !','She played football. · We went home.'],
+noPast:['Ce verbe est-il bien au passé ?','Au prétérit affirmatif, le verbe est au passé : -ed pour les verbes réguliers, une forme à connaître pour les irréguliers (go → went).','Hier → verbe au passé !','He watched a film. · I ate pizza.'],
+irrEd:['Ce verbe est irrégulier : a-t-il vraiment -ed ?','Les verbes irréguliers n’ont pas de -ed : il faut apprendre leur forme (go → went, eat → ate, make → made).','Irrégulier : pas de -ed, la forme se mémorise !','I went home. · She ate turkey.'],
+confus:['Ce verbe a-t-il vraiment besoin de was / were ?','Was / were s’utilisent devant un adjectif, un lieu ou un état. Avec un verbe d’action (play, eat…), on met le verbe au prétérit, sans was / were.','Verbe d’action → pas de was / were !','I played football (pas « I was play »). · I was tired.'],
+order:['Vérifie l’ordre des mots et les petits mots (did, didn’t, was, were).','Affirmative : sujet + verbe au prétérit. Négative : sujet + didn’t + verbe à la base (ou wasn’t / weren’t avec be). Question : Did + sujet + verbe à la base (ou Was / Were + sujet).','Sujet, verbe, complément : dans l’ordre !','Did she like pizza? · Was she tall?'],
+whWord:['Quel mot interrogatif correspond à la question en français ?','where = où, when = quand, what = que / quoi, who = qui, why = pourquoi, how = comment.','Où → where ; quand → when ; qui → who !','Where did you go? · When did she arrive?'],
+whAux:['Après le mot interrogatif, il faut did (ou was / were avec be).','Question avec un mot interrogatif : mot interrogatif + did + sujet + verbe à la base. Avec be : mot interrogatif + was / were + sujet.','WH + did + sujet + base ?','What did you eat? · Where were you?'],
+pron:['Écoute la fin du mot : quel son entends-tu ?','Le -ed se prononce /t/ après un son sourd (walked, watched), /d/ après un son voisé (played, called) et /ɪd/ après t ou d (wanted, started).','/t/ · /d/ · /ɪd/ : écoute la fin !','walked /t/ · played /d/ · wanted /ɪd/'],
+time:['Regarde le repère de temps : est-il au passé ?','Au prétérit, on utilise des repères du passé : yesterday, last night, last summer, two days ago… et non tomorrow ou next.','Passé → yesterday, last… ; futur → tomorrow, next…','I watched a film yesterday. (et non tomorrow) · We went there last summer.'],
+subj:['Compare le sujet anglais avec le sujet de la phrase française.','I = je, you = tu, he = il, she = elle, we = nous, they = ils / elles.','il → he ; elle → she ; nous → we ; ils → they','She played football. · They went home.'],
+poss:['Le mot qui indique à qui appartient la chose correspond-il au sujet ?','my = mon / ma / mes (je), your = ton / ta / tes, his = son / sa / ses (il), her = son / sa / ses (elle), our = notre / nos, their = leur / leurs.','Le possessif suit le sujet : I → my, she → her, they → their.','She visited her grandparents. · We cleaned our room.'],
+presPast:['Regarde le moment de la phrase : est-ce du passé ou du présent ?','Hier, last night, last summer… → prétérit : did / didn’t / was / were. Présent : do / does / am / is / are. On ne mélange pas passé et présent.','Passé → did, was, were ; présent → do, does, am, is, are.','Did you play? (et non Do you play?) · She was late. (et non She is late.)'],
+words:['Relis la phrase française : un mot est différent ou manque.','Tous les mots comptent : sujet, verbe, complément. Vérifie aussi les possessifs (my, his, her…) et les moments ou lieux (yesterday, last night…).','Chaque mot français a son mot anglais !','I watched a film last night.']};
+const TAB='<table><tr><th></th><th>Avec be</th><th>Autres verbes</th></tr><tr><td>Affirmative</td><td>She was tired.</td><td>She played.</td></tr><tr><td>Négative</td><td>She wasn’t tired.</td><td>She didn’t play.</td></tr><tr><td>Interrogative</td><td>Was she tired?</td><td>Did she play?</td></tr></table>';
+function diag(ans,q,exp,len){const a=norm(ans),e=norm(exp);if(a==e)return{ok:1};
+const at=a.split(' '),et=e.split(' '),it=q.it,f=q.f,b=norm(it.b),p=norm(it.p),has=x=>at.includes(x);
+if(len&&at.length==et.length){const d=et.map((x,i)=>[x,at[i]]).filter(z=>z[0]!=z[1]);if(d.length==1&&d[0][0].length>=5&&lev(d[0][0],d[0][1])<=(d[0][0].length>=8?2:1)&&![b,p].includes(d[0][1]))return{ok:1,typo:d[0][1]+' → '+d[0][0]}}
+if(q.wh){const wt=norm(q.wh);let k;if(at[0]!=wt)k='whWord';else if(!(it.k=='b'?(has('was')||has('were')):has('did')))k='whAux';else if(it.k!='b'&&p!=b&&has(p))k='doBase';else k=[...at].sort().join()==[...et].sort().join()?'order':'words';return{ok:0,key:k,miss:k=='words'?et.filter(x=>!at.includes(x)).slice(0,3).join(', '):''}}
+let k;
+const pa=['do','does','am','is','are'].some(x=>has(x)&&!et.includes(x));
+if(pa)k='presPast';else if(it.k=='b'){if(has('did'))k='beDid';else if(et.includes('was')&&has('were')||et.includes('were')&&has('was'))k='beWW';else if(f=='n'&&!has('not'))k='beNot';else if(f=='i'&&!q.gap&&!['was','were'].includes(at[0]))k='beQ'}
+else{if(has('was')||has('were'))k='confus';else if(f=='n'&&(!has('not')||!has('did')))k='noDid';else if(f=='i'&&(q.gap?!has('did'):at[0]!='did'))k='noDid';
+else if(f!='a'&&p!=b&&has(p)&&!et.includes(p))k='doBase';else if(f=='a'&&has('did'))k='didAff';
+else if(f=='a'&&it.irr==1&&p!=b&&(has(b+'ed')||has(b+'d'))&&!has(p))k='irrEd';else if(f=='a'&&p!=b&&!has(p))k='noPast'}
+const ms=et.filter(x=>!at.includes(x));
+if(!k)k=[...at].sort().join()==[...et].sort().join()?'order':'words';
+return{ok:0,key:k,miss:k=='words'?ms.slice(0,3).join(', '):''}}
+function parts(q){const it=q.it,S=SUB[q.si][0],c=q.c,w=q.w,f=q.f;
+if(it.k=='b')return f=='a'?[['su','Sujet',cap(S)],['be','was / were',w],['co','Complément',c+'.']]:f=='n'?[['su','Sujet',cap(S)],['be','was / were + not',w+'n’t'],['co','Complément',c+'.']]:[['be','Was / Were',cap(w)],['su','Sujet',S],['co','Complément',c+'?']];
+return f=='a'?[['su','Sujet',cap(S)],['vb','Verbe au prétérit',it.p],['co','Complément',c+'.']]:f=='n'?[['su','Sujet',cap(S)],['ax','didn’t','didn’t'],['vb','Verbe à la base',it.b],['co','Complément',c+'.']]:[['ax','Did','Did'],['su','Sujet',S],['vb','Verbe à la base',it.b],['co','Complément',c+'?']]}
+function hint(q){const it=q.it,fr=q.fr.toLowerCase(),g=GL.filter(x=>fr.includes(x[0])).map(x=>`${x[1]} = <b>${x[2]}</b>`);
+return`Verbe : <b>to ${it.b} → ${it.p}</b>${it.irr==1?' (irrégulier)':''}${g.length?'<br>'+g.join('<br>'):''}`}
+
+/* ===== DONNÉES SUR L’APPAREIL ===== */
+let D={n:0,aide:0,sc:{},hist:[],badges:[],seen:[],pos:null};
+try{D=Object.assign(D,JSON.parse(localStorage.getItem('pret4e2')||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('pret4e2',JSON.stringify(D))}catch(e){}};
+const addB=b=>{if(!D.badges.includes(b))D.badges.push(b)};
+const FL={a:'affirmatives',n:'négatives',i:'interrogatives',m:'formes mixtes',L1:'niveau 1',L2:'niveau 2',L3:'niveau 3'},FS={a:'affirmative',n:'négative',i:'interrogative'},TN={be:'BE',irr:'Verbes irréguliers',reg:'Verbes réguliers',err:'Trouve l’erreur',wh:'Questions en WH',pp:'Passé ou présent ?',pron:'Prononciation',dic:'Dictée'};
+const app=h=>$('#app').innerHTML=h;let S,LV=1,FM='m';
+const SEC=[['Verbes réguliers','played, watched, hunted…',[R],0],['Verbes irréguliers','went, ate, made…',[I],0],['Réguliers + irréguliers','les deux mélangés',[R,I],0],['Le verbe BE','was / were',[B],0],['Be ou autre verbe ?','was / were ou did ? Choisis bien !',[B,[...R,...I]],1],['Tout mélangé','BE, réguliers et irréguliers',[R,I,B],0]];
+/* ===== NOUVEAUX EXERCICES ===== */
+function say(t,r){try{const s=window.speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\blearned\b/gi,'learnt'));u.lang='en-GB';u.rate=r||.85;const vs=s.getVoices(),v=vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+const shp=()=>sh([...R,...I,...B]);
+function cdiag(ans,q){const a=norm(ans),e=norm(q.ans);if(a==e)return{ok:1};
+if(q.k=='t'&&e.length>=5&&lev(a,e)<=1)return{ok:1,typo:ans+' → '+q.ans};
+return{ok:0,key:q.alt&&a==norm(q.alt)?'presPast':(q.ck||'words'),miss:''}}
+/* Trouve l’erreur */
+function fErr(){const P_=shp(),TY={1:['p','v','t','s','o'],2:['x','b','p','v','t','s','o'],3:['i','b','x','p','o','v','t','s']},
+SW={football:'tennis',turkey:'chicken',church:'school',kitchen:'garden',film:'book',music:'radio',letter:'postcard',ship:'car',corn:'rice',grandmother:'grandfather',harvest:'holiday',feast:'party',gravy:'soup',restaurant:'cinema',cousin:'uncle',beach:'forest',bus:'train',window:'door',room:'house'},
+SP={he:'she',she:'he',we:'they',they:'we',I:'you',you:'I',He:'She',She:'He',We:'They',They:'We',You:'I'},PO=['my','your','his','her','our','their'];
+let lastT='';return(j,L)=>{
+for(let t=0;t<300;t++){const it=P_[(j*3+t)%P_.length],f=rnd(['a','n','i']),q=mkq(it,f,L==1?'e':L==2?'q':'f',0),be=it.k=='b',pi=PI[q.si],t3=[2,3].includes(pi),w=q.w,o=w=='was'?'were':'was',pr=['am','are','is','is','are','are'][pi],tk=q.en.replace(/[.?]$/,'').split(' ');
+let T,W,key,ix=-1;const ty=TY[L][(j+Math.floor(t/10))%TY[L].length];if(ty==lastT&&t<290)continue;
+if(ty=='p'){key='presPast';if(be){if(f=='n'&&pi==0)continue;T=f=='a'?w:f=='n'?w+'n’t':cap(w);W=f=='a'?pr:f=='n'?pr+'n’t':cap(pr)}else{T=f=='a'?it.p:f=='n'?'didn’t':'Did';W=f=='a'?pres(it.b,q.si):f=='n'?(t3?'doesn’t':'don’t'):(t3?'Does':'Do')}ix=tk.indexOf(T)}
+else if(ty=='x'){if(!be)continue;key='beWW';T=f=='a'?w:f=='n'?w+'n’t':cap(w);W=f=='a'?o:f=='n'?o+'n’t':cap(o);ix=tk.indexOf(T)}
+else if(ty=='b'){if(be||f=='a'||it.p==it.b)continue;key='doBase';T=it.b;W=it.p;ix=tk.indexOf(T)}
+else if(ty=='i'){if(be||f!='a'||it.irr!=1)continue;key='irrEd';T=it.p;W=it.b.endsWith('e')?it.b+'d':it.b+'ed';ix=tk.indexOf(T)}
+else if(ty=='t'){key='time';ix=tk.indexOf('yesterday');if(ix>=0){T='yesterday';W='tomorrow'}else{ix=tk.indexOf('last');if(ix<0||tk[ix+1]=='night')continue;T='last';W='next'}}
+else if(ty=='v'){key='words';ix=tk.findIndex(x=>SW[x]);if(ix<0)continue;T=tk[ix];W=SW[T]}
+else if(ty=='s'){key='subj';const sp=f=='i'?1:0;T=tk[sp];if(!['I','you','he','she','we','they'].includes(SUB[q.si][0])||!SP[T]||be&&['I','you','You'].includes(T))continue;W=f=='i'?SP[T]:SP[T];ix=sp}
+else{key='poss';const P0=PO[pi],n=SUB[q.si][0].split(' ').length+(f=='i'?1:0);ix=tk.lastIndexOf(P0);if(ix<n)continue;T=P0;W=rnd(PO.filter(x=>x!=P0))}
+if(ix<0||W==T)continue;
+const wr=[...tk];wr[ix]=W;
+lastT=ty;return Object.assign(q,{shown:wr.join(' ')+q.en.slice(-1),ei:ix,wt:W,fix:T,ek:key,pk:'err'+f,vl:q.en,prompt:(L==1?'Il y a une erreur dans la phrase anglaise (compare avec la phrase française). Touche le mot faux.':L==2?'Il y a une erreur dans la phrase. Choisis la phrase corrigée.':'Il y a une erreur dans la phrase. Écris-la correctement.')})}
+return mkq(P_[j%P_.length],'a','q',0)}}
+/* Questions avec mots en WH */
+const WHB='where|Where did you go last summer?|Où es-tu allé l’été dernier ?|go|went;what|What did you eat for dinner?|Qu’est-ce que tu as mangé au dîner ?|eat|ate;when|When did the settlers travel by ship?|Quand les colons ont-ils voyagé en bateau ?|travel|traveled;who|Who did you meet in town?|Qui as-tu rencontré en ville ?|meet|met;why|Why did she stay at home?|Pourquoi est-elle restée à la maison ?|stay|stayed;how|How did they travel?|Comment ont-ils voyagé ?|travel|traveled;what|What did he buy at the market?|Qu’est-ce qu’il a acheté au marché ?|buy|bought;where|Where did she play football?|Où a-t-elle joué au foot ?|play|played;when|When did you start the meal?|Quand as-tu commencé le repas ?|start|started;what|What did they cook for Thanksgiving?|Qu’est-ce qu’ils ont cuisiné pour Thanksgiving ?|cook|cooked;what|What did you drink at breakfast?|Qu’est-ce que tu as bu au petit-déjeuner ?|drink|drank;where|Where did he sleep?|Où a-t-il dormi ?|sleep|slept;why|Why did you call your grandmother?|Pourquoi as-tu appelé ta grand-mère ?|call|called;when|When did she write the letter?|Quand a-t-elle écrit la lettre ?|write|wrote;who|Who did he visit last summer?|Qui a-t-il visité l’été dernier ?|visit|visited;what|What did you watch last night?|Qu’est-ce que tu as regardé hier soir ?|watch|watched;where|Where were you last night?|Où étais-tu hier soir ?|be|was / were;why|Why was he late?|Pourquoi était-il en retard ?|be|was / were;how|How was the feast?|Comment était le festin ?|be|was / were;when|When was Thanksgiving?|Quand était Thanksgiving ?|be|was / were;where|Where were the settlers in spring?|Où étaient les colons au printemps ?|be|was / were'.split(';').map(r=>r.split('|'));
+function fWH(){const Rw=sh(WHB);return(j,L)=>{const[wh,en,fr,b,p]=Rw[j%Rw.length],be=b=='be',q={it:{k:be?'b':'v',b,p,irr:0},si:0,f:'i',fr,wh,en,full:en,pk:'whi',bad:[],c:'',w:'was',vl:en};
+if(L==1)Object.assign(q,{k:'q',en:wh,ans:wh,bad:sh(['what','where','when','who','why','how'].filter(x=>x!=wh)).slice(0,3),ck:'whWord',shown:en.replace(new RegExp('^'+cap(wh)),'____'),prompt:'Choisis le mot interrogatif qui manque.'});
+else q.k=L==2?'r':'f';
+return q}}
+/* Passé ou présent ? */
+const PVR='play|played|football with my friends;watch|watched|a film;cook|cooked|the turkey;visit|visited|my grandparents;help|helped|my mother;walk|walked|on the beach;listen|listened|to music;clean|cleaned|my room;call|called|my grandmother;work|worked|in the garden;eat|ate|turkey;go|went|to church;make|made|mashed potatoes;buy|bought|corn;drink|drank|orange juice;take|took|photos;write|wrote|a letter;read|read|a book;see|saw|a ship;sing|sang|a song;run|ran|in the park;sleep|slept|at my cousin’s house'.split(';').map(x=>x.split('|'));
+const PBR='at home;tired;happy;late for school;in the kitchen;hungry;ready for the meal'.split(';');
+const PAST=['yesterday','last night','last summer','two days ago','last weekend'],PRES=['every day','every Saturday','every morning','on Sundays','every weekend'];
+function fPP(){const V=sh(PVR),Bp=sh(PBR);return(j,L)=>{
+const past=Math.random()<.5,isb=j%3==2,si=rnd([0,1,2,3,4,5,6,7,8,9,10,11]),pi=PI[si],S=SUB[si][0],t3=[2,3].includes(pi),mk=rnd(past?PAST:PRES),ti=past?0:1;
+let f=rnd(['a','n','i']);if(isb&&f=='n'&&pi==0)f='a';
+let b='be',p='was / were',c;if(isb)c=Bp[j%Bp.length];else{const r=V[j%V.length];b=r[0];p=r[1];c=r[2].replace(/\bmy\b/g,['my','your','his','her','our','their'][pi])}
+const w=[0,2,3].includes(pi)?'was':'were',pr=['am','are','is','is','are','are'][pi],o=w=='was'?'were':'was';
+const AX=isb?{a:[w,pr],n:[w+'n’t',pr+'n’t'],i:[cap(w),cap(pr)]}:{a:[p,pres(b,si)],n:['didn’t',t3?'doesn’t':'don’t'],i:['Did',t3?'Does':'Do']};
+const sent=x=>cap(isb?(f=='i'?`${x} ${S} ${c} ${mk}?`:`${S} ${x} ${c} ${mk}.`):f=='i'?`${x} ${S} ${b} ${c} ${mk}?`:f=='n'?`${S} ${x} ${b} ${c} ${mk}.`:`${S} ${x} ${c} ${mk}.`);
+const cor=AX[f][ti],oth=AX[f][1-ti],full=sent(cor);
+const base={it:{k:isb?'b':'v',b,p,irr:0},si,f,fr:'',nofr:true,pk:'pp'+f,ck:'presPast',full,vl:full};
+if(L==1)return Object.assign(base,{k:'q',en:past?'Passé':'Présent',ans:past?'Passé':'Présent',bad:[past?'Présent':'Passé'],shown:full,prompt:'Cette phrase est-elle au passé ou au présent ?'});
+if(L==2){let th;if(isb)th=f=='a'?o:f=='n'?o+'n’t':cap(o);else th=f=='a'?'will '+b:['didn’t','doesn’t','don’t','Did','Does','Do'].filter(x=>(f=='n')==/n’t$/.test(x)&&x!=cor&&x!=oth)[0];
+return Object.assign(base,{k:'q',en:cor,ans:cor,bad:[oth,th],shown:sent('____'),prompt:'Complète la phrase : regarde bien le moment (hier, chaque jour…).'})}
+return Object.assign(base,{k:'t',gp:!isb&&f=='a'?sent('____ ('+b+')'):sent('____'),ans:cor,alt:oth,prompt:`Écris le mot qui manque (${{a:'phrase affirmative',n:'phrase négative',i:'question'}[f]}). Regarde bien le moment de la phrase.`})}}
+/* Écoute : prononciation du -ed */
+const PRT={t:'watched walked helped cooked danced liked asked worked fished stopped'.split(' '),d:'played called cleaned opened listened stayed traveled enjoyed arrived loved showed tried'.split(' '),id:'wanted started visited hunted needed decided painted waited'.split(' ')};
+const PRL={t:'/t/ (comme walked)',d:'/d/ (comme played)',id:'/ɪd/ (comme wanted)'};
+const PRP='play|played;walk|walked;want|wanted;watch|watched;visit|visited;start|started;call|called;cook|cooked;help|helped;clean|cleaned;hunt|hunted;work|worked'.split(';').map(x=>x.split('|'));
+function fPron(){const W={t:sh(PRT.t),d:sh(PRT.d),id:sh(PRT.id)},Pp=sh(PRP);return(j,L)=>{
+const base={it:{k:'v',b:'-ed',p:'-ed',irr:0},si:0,f:'a',pk:'pronx',ck:'pron',k:'q',nofr:L>1,hint:'Après un son sourd (p, k, f, s, ch, sh) : /t/ ; après t ou d : /ɪd/ ; sinon : /d/.'};
+if(L<3){const c=['t','d','id'][j%3],w=W[c][Math.floor(j/3)%W[c].length];return Object.assign(base,{say:w,fr:L==1?w:'',en:PRL[c],ans:PRL[c],bad:Object.keys(PRL).filter(x=>x!=c).map(x=>PRL[x]),full:w+' → '+PRL[c],vl:w,prompt:L==1?'Écoute le verbe et choisis le son de la fin (-ed).':'Écoute le verbe (il est caché) et choisis le son de la fin (-ed).'})}
+const pr=Pp[j%Pp.length],h=Math.random()<.5?1:0,w=pr[h];return Object.assign(base,{say:w,fr:'',en:w,ans:w,bad:[pr[1-h]],full:w,vl:pr.join(' / '),prompt:'Écoute : quel mot entends-tu ?'})}}
+/* Écoute : dictée */
+function fDic(){const P_=shp();return(j,L)=>{const it=P_[j%P_.length],q=mkq(it,rnd(['a','n','i']),L==1?'r':L==2?'g':'f',0);
+return Object.assign(q,{say:q.en,nofr:true,pk:'dic'+q.f,vl:q.en,prompt:L==1?'Écoute la phrase et remets les mots dans l’ordre.':L==2?'Écoute la phrase et écris le mot qui manque.':'Écoute la phrase et écris-la en entier.'})}}
+SEC.push(['Trouve l’erreur','1 : touche le mot faux · 2 : choisis la phrase corrigée · 3 : écris-la',[],0,fErr],['Questions avec where, what, when…','1 : le mot interrogatif · 2 : remets dans l’ordre · 3 : écris la question',[],0,fWH],['Passé ou présent ?','1 : classe la phrase · 2 : choisis la forme · 3 : écris la forme',[],0,fPP],['Écoute · Prononciation','1 : le son du -ed · 2 : sans voir le mot · 3 : quel mot entends-tu ?',[],0,fPron],['Écoute · Dictée','1 : remets dans l’ordre · 2 : mot manquant · 3 : écris la phrase',[],0,fDic]);
+const nm=k=>{const[a,f]=k.split('-');return SEC[a][0]+' · '+FL[f]};
+const histH=()=>D.hist.length?`<div class="card"><b>Mes dernières séries</b><div class="hist">${D.hist.map(h=>`<i title="${h.c} : ${h.p} %" style="height:${h.p*.5+4}px"></i>`).join('')}</div></div>`:'';
+const badgeH=()=>D.badges.length?`<div class="card"><b>Mes badges</b><p>${D.badges.map(b=>'🏅 '+b).join('<br>')}</p></div>`:'';
+function home(){app(`<h1>Le prétérit</h1><p class="mut">4e · affirmatif, négatif, interrogatif</p>
+<button class="big" onclick="startTest()">🎯 Test de positionnement<small>15 questions, sans aide, pour trouver ton niveau</small></button>
+<button class="big alt" onclick="menu()">📚 Parcours d’exercices<small>choisis ta section et ton niveau</small></button>
+<button class="big alt" onclick="fcMenu()">🃏 Flashcards<small>vocabulaire de Thanksgiving et verbes</small></button>
+<button class="big alt" onclick="bilan()">📊 Mon bilan<small>mes scores, mes badges et mon niveau</small></button>
+<details><summary>Rappel de cours</summary><p><b>Affirmatif</b> : réguliers + -ed (play → played) ; irréguliers à connaître (go → went).<br><b>Négatif</b> : didn’t + base verbale (She didn’t play).<br><b>Question</b> : Did + sujet + base verbale ? (Did you play ?)<br><b>BE</b> : was (I, he, she) / were (you, we, they) ; wasn’t / weren’t ; Was he… ? Pas de did avec BE.<br><b>Repères</b> : yesterday, last night, last summer…</p></details>
+<details><summary>Vocabulaire de Thanksgiving</summary><div class="voc">${GL.map(x=>`<span>${x[1]}</span><b>${x[2]}</b>`).join('')}</div></details>${histH()}${badgeH()}`)}
+function menu(){const bt=(i,s)=>{const v=D.sc[i+'-'+(i<6?FM:'L'+LV)];return`<button class="big sec" data-s="${i}">${s[0]}${v?` — ${Math.round(100*v[0]/v[1])} %`:''}<small>${s[1]}</small></button>`};
+app(`<div class="top"><button class="lnk" onclick="home()">← Accueil</button></div><h2>Parcours</h2><p>Niveau (1 = le plus facile) :</p>
+<div class="pills">${[1,2,3].map(n=>`<label><input type="radio" name="lv" value="${n}" ${n==LV?'checked':''}><span>${n} · ${['QCM','Remettre en ordre','Écrire'][n-1]}</span></label>`).join('')}</div>
+<h3>Verbes et formes</h3><p class="mut">Formes :</p><div class="pills">${[['a','Affirmatives'],['n','Négatives'],['i','Interrogatives'],['m','Mixte']].map(x=>`<label><input type="radio" name="fm" value="${x[0]}" ${x[0]==FM?'checked':''}><span>${x[1]}</span></label>`).join('')}</div>
+${SEC.slice(0,6).map((s,i)=>bt(i,s)).join('')}<h3>Exercices variés</h3>${[6,7,8].map(i=>bt(i,SEC[i])).join('')}<h3>🔊 Écoute</h3>${[9,10].map(i=>bt(i,SEC[i])).join('')}`);
+document.querySelectorAll('input[name=lv]').forEach(e=>e.onchange=()=>{LV=+e.value;menu()});
+document.querySelectorAll('input[name=fm]').forEach(e=>e.onchange=()=>{FM=e.value;menu()});
+document.querySelectorAll('.sec').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;i<6?go(i):goC(i)})}
+function go(idx,fm){fm=fm||FM;const C=SEC[idx],Ls=C[2].map(p=>sh(p).sort((a,b)=>D.seen.includes(a.id)-D.seen.includes(b.id))),fs=fm=='m'?['a','n','i']:[fm],qs=[];
+for(let i=0;qs.length<10&&i<120;i++){const it=Ls[i%Ls.length][Math.floor(i/Ls.length)];if(it)qs.push(mkq(it,rnd(fs),kindFor(LV,qs.length),C[3]))}
+D.seen=D.seen.concat(qs.map(q=>q.it.id)).slice(-40);sv();
+S={mode:'sec',idx,name:C[0],lvl:LV,fm,qs,i:0,sc:0,ok:0,ko:0,c7:0,P:{},log:[]};show()}
+function goC(idx){const C=SEC[idx],g=C[4](),qs=[...Array(10)].map((_,j)=>g(j,LV));S={mode:'sec',cust:1,idx,name:C[0],lvl:LV,fm:'m',qs,i:0,sc:0,ok:0,ko:0,c7:0,P:{},log:[],gen:g};show()}
+function startTest(){const T=[R,I,B],F=['a','n','i'],cb=[];T.forEach((t,ti)=>F.forEach(f=>cb.push([ti,f])));while(cb.length<15)cb.push([rnd([0,1,2]),rnd(F)]);
+const LS=T.map(t=>sh(t)),ptr=[0,0,0],qs=sh(cb).map(([ti,f])=>({it:LS[ti][ptr[ti]++],f}));
+S={mode:'test',lvl:1,bs:0,bn:0,ok:0,ko:0,c7:0,qs,i:0,sc:0,P:{},log:[]};show()}
+function show(){const te=S.mode=='test';let q=S.qs[S.i];
+if(te)q=S.qs[S.i]=mkq(q.it,q.f,kindFor(S.lvl,S.i),0);
+Object.assign(S,{try:0,done:0,pl:[],last:null});
+const k=q.k,pr=q.prompt||{q:'Choisis la bonne traduction en anglais.',r:'Traduis en remettant les mots dans l’ordre (attention : il y a des mots en trop).',g:q.f=='i'?'Complète la phrase anglaise : écris seulement le premier mot.':'Complète la phrase anglaise : écris seulement le verbe à la bonne forme.',f:'Traduis en anglais, sans aide.'}[k];
+let ans;
+if(k=='q'){S.opts=sh([q.en,...q.bad]);ans=S.opts.map((o,n)=>`<button class="opt" id="o${n}" onclick="pickQ(${n})">${o}</button>`).join('')}
+else if(k=='e'){ans=`<div class="chips">${q.shown.replace(/[.?]$/,'').split(' ').map((x,n)=>`<button class="chip" id="t${n}" onclick="pickE(${n})">${x}</button>`).join('')}</div>`}
+else if(k=='r'){tiles(q);ans=`<div id="an" class="chips"></div><div id="ch" class="chips"></div><button class="big" onclick="sendR()">Valider</button><button class="lnk" onclick="S.pl=[];drawR()">Effacer</button>`}
+else ans=`${k=='g'||k=='t'?`<p class="gap">${q.gp}</p>`:''}<input id="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse" onkeydown="if(event.key==='Enter')sendT()"><button class="big" onclick="sendT()">Valider</button>`;
+const aud=q.say?`<p><button class="lnk" onclick="say(S.qs[S.i].say)">🔊 Écouter</button> <button class="lnk" onclick="say(S.qs[S.i].say,.55)">🐢 Plus lentement</button></p>`:'',
+frl=q.nofr||!q.fr?'':`<p class="fr">« ${q.fr} »</p>`,shw=q.shown&&k!='e'?`<p class="gap">${q.shown}</p>`:'';
+app(`<div class="top"><button class="lnk" onclick="home()">← Quitter</button><span>${te?'Test':S.name} · ${S.i+1}/${S.qs.length}${te?'':' · Niveau '+S.lvl}</span></div><div class="xpb pq"><i style="width:${Math.round(100*S.i/S.qs.length)}%"></i></div>
+<div class="card"><p class="lab">${pr}</p>${frl}${aud}${shw}${ans}${te?'':'<button class="lnk" onclick="aide()">💡 Aide</button><div id="hint"></div>'}<div id="fb" aria-live="polite"></div></div>`);
+if(k=='r')drawR();else if(k=='g'||k=='f'||k=='t')$('#inp').focus();
+if(q.say)setTimeout(()=>say(q.say),300)}
+function aide(){D.aide++;sv();const q=S.qs[S.i];$('#hint').innerHTML=q.hint||hint(q);$('#hint').style.display='block'}
+function tiles(q){if(q.wh){const tk=q.en.replace(/[.?]$/,'').split(' ').map((x,i)=>i==0?x.toLowerCase():x),low=tk.map(x=>x.toLowerCase()),oth=sh(['what','where','when','who','why','how']).find(x=>x!=q.wh),dc=[...new Set(q.it.k=='b'?['did','is','are',oth]:['do','does',q.it.p,oth])].filter(x=>!low.includes(x));S.t=sh([...tk.map((x,i)=>({x,i})),...dc.map((x,j)=>({x,i:100+j}))]);return}
+const it=q.it,tk=q.en.replace(/[.?]$/,'').split(' ').map((x,i)=>i==0&&!/^(I|Tom|Emma)$/.test(x)?x.toLowerCase():x),low=tk.map(x=>x.toLowerCase()),
+pa=it.k=='b'?(q.f=='a'?['am','is','are']:q.f=='n'?['isn’t','aren’t']:['is','are','am']):(q.f=='a'?[pres(it.b,q.si),'do','does']:q.f=='n'?['don’t','doesn’t']:['do','does']),
+pp=it.k=='b'?['was','were','wasn’t','weren’t','did','didn’t']:[it.b,it.p,'did','didn’t'],
+u=a=>a.filter((x,j)=>a.indexOf(x)==j&&!low.includes(x)),
+dc=u(Math.random()<.6?[...sh(u(pa)).slice(0,2),...sh(u(pp)).slice(0,2)]:sh([...pp,...pa])).slice(0,4);
+S.t=sh([...tk.map((x,i)=>({x,i})),...dc.map((x,j)=>({x,i:100+j}))])}
+function drawR(){const b=o=>`<button class="chip" data-i="${o.i}">${o.x}</button>`;
+$('#an').innerHTML=S.pl.map(b).join('')||'<span class="mut">Touche les mots.</span>';$('#ch').innerHTML=S.t.filter(o=>!S.pl.includes(o)).map(b).join('');
+$('#an').onclick=e=>{const i=e.target.dataset.i;if(S.done||i==null)return;S.pl=S.pl.filter(z=>z.i!=i);drawR()};
+$('#ch').onclick=e=>{const i=e.target.dataset.i;if(S.done||i==null)return;S.pl.push(S.t.find(z=>z.i==i));drawR()}}
+function pickQ(n){if(S.done)return;S.last=n;judge(S.opts[n])}
+function pickE(n){if(S.done)return;S.last=n;judge(n)}
+function sendT(){if(!S.done&&$('#inp').value.trim())judge($('#inp').value)}
+function sendR(){if(!S.done&&S.pl.length)judge(S.pl.map(o=>o.x).join(' '))}
+const nextBtn=()=>`<button class="big" onclick="nx()">${S.i+1<S.qs.length?'Suivante':'Voir le résultat'}</button>`;
+function lock(){document.querySelectorAll('.opt,.chips button').forEach(b=>b.disabled=true);const i=$('#inp');if(i)i.disabled=true}
+function rec(q,first){const k=q.pk||((q.it.k=='b'?'be':q.it.irr?'irr':'reg')+q.f);S.P[k]=S.P[k]||[0,0];S.P[k][1]++;if(first)S.P[k][0]++;if(!first)S.log.push(q.pk?(q.vl||q.full||q.en):q.it.k=='b'?'be → was / were':q.it.b+' → '+q.it.p)}
+function judge(ans){const q=S.qs[S.i],fb=$('#fb'),d=q.k=='e'?(+ans==q.ei?{ok:1}:{ok:0,key:q.ek}):q.ck||q.k=='t'?cdiag(ans,q):diag(ans,q,q.gap?q.ga:q.en,q.k=='g'||q.k=='f'),full=q.full||q.en;
+if(d.ok){S.done=1;const first=!S.try;if(first){S.sc++;S.bs++;S.ok++;S.c7++;S.ko=0}else S.ok=0;rec(q,first);lock();
+fb.innerHTML=`<div class="fb fg"><b>Bravo !</b>${d.typo?` Attention à l’orthographe : ${d.typo}.`:''} <span lang="en">${full}</span></div>${nextBtn()}`;return}
+const E=EXP[d.key]||EXP.words;
+if(!S.try&&S.mode!='test'){S.try=1;fb.innerHTML=`<div class="fb fx">Pas tout à fait. <b>Indice :</b> ${E[0]}<br>Réessaie !</div>`;
+if(q.k=='r'){S.pl=[];drawR()}else if(q.k=='q')$('#o'+S.last).disabled=true;else if(q.k=='e')$('#t'+S.last).disabled=true;else $('#inp').focus();return}
+S.done=1;rec(q,false);lock();S.ko++;S.ok=0;S.PP=d.key=='order'&&!q.wh&&q.c?parts(q):0;
+fb.innerHTML=`<div class="fb fx"><b>La bonne réponse :</b> <span lang="en">${full}</span>${q.k=='e'?`<p>Le mot faux : <b>${q.wt}</b> → <b>${q.fix}</b></p>`:''}<p>${E[1]}</p>${d.miss?`<p>Mots à vérifier : <b>${d.miss}</b></p>`:''}<p>💡 <b>${E[2]}</b></p><p class="mut">Exemples : ${E[3]}</p>${d.key=='beDid'||d.key=='confus'?TAB:''}${S.PP?'<button class="lnk" onclick="ord()">Voir le tableau</button><div id="ot"></div>':''}</div>${nextBtn()}`}
+function ord(){$('#ot').innerHTML=`<div>${S.PP.map(p=>`<div class="box ${p[0]}"><small>${p[1]}</small><span class="w">&nbsp;</span></div>`).join('')}</div><button class="lnk" onclick="document.querySelectorAll('.w').forEach((e,n)=>e.textContent=S.PP[n][2])">Voir un exemple</button>`}
+function propose(){const up=S.mode!='test'&&S.lvl<3&&(S.ok>=5||S.c7>=7)&&S.offU!==S.lvl,dn=S.lvl>1&&S.ko>=3&&S.offD!==S.lvl;
+if(!up&&!dn)return 0;const nl=S.lvl+(up?1:-1);if(up)S.offU=S.lvl;else S.offD=S.lvl;
+app(`<div class="card"><p class="fr">${up?'🎉 Bravo ! '+(S.ok>=5?'5 bonnes réponses d’affilée.':'7 bonnes réponses.'):'Ça a l’air difficile… 3 erreurs de suite.'}</p><p>${up?'Veux-tu passer au niveau':'Veux-tu essayer un niveau plus facile :'} <b>${nl} · ${['QCM','Remettre en ordre','Écrire'][nl-1]}</b> ?</p><button class="big" onclick="chg(${nl})">Oui, niveau ${nl}</button><button class="big alt" onclick="S.ok=S.ko=S.c7=0;show()">Non, je continue</button></div>`);return 1}
+function chg(nl){S.lvl=nl;S.ok=S.ko=S.c7=0;S.bs=0;S.bn=0;if(S.mode!='test'){LV=nl;for(let j=S.i;j<S.qs.length;j++){if(S.gen)S.qs[j]=S.gen(j,nl);else{const o=S.qs[j];S.qs[j]=mkq(o.it,o.f,kindFor(nl,j),SEC[S.idx][3])}}}show()}
+function adj(){if(S.bn<3)return;const r=S.bs/S.bn;S.lvl=r>=.66?Math.min(3,S.lvl+1):r<=.34?Math.max(1,S.lvl-1):S.lvl;S.bs=0;S.bn=0}
+function nx(){S.i++;if(S.mode=='test'){S.bn++;if(S.lvl<3&&S.bs>=3){S.lvl++;S.bs=0;S.bn=0;S.ok=S.ko=0}else if([5,10,15].includes(S.i))adj()}
+if(S.i>=S.qs.length)return end();if(propose())return;show()}
+function end(){const N=S.qs.length,te=S.mode=='test',dt=new Date().toLocaleDateString('fr-FR');D.n++;
+D.hist=D.hist.concat({c:te?'Test de positionnement':S.name+' · '+(S.cust?'niveau '+S.lvl:FL[S.fm]),p:Math.round(100*S.sc/N)}).slice(-10);
+if(te){D.pos={lvl:S.lvl,d:dt};LV=S.lvl;addB('Test de positionnement terminé')}
+else{const key=S.cust?S.idx+'-L'+S.lvl:S.idx+'-'+S.fm;D.sc[key]=D.sc[key]||[0,0];D.sc[key][0]+=S.sc;D.sc[key][1]+=N;if(S.sc==N)addB('Série sans erreur');const s=D.sc[key];if(s[1]>=20&&s[0]/s[1]>=.8)addB('Catégorie réussie : '+nm(key))}
+sv();const E=Object.entries(S.P),miss=[...new Set(S.log)];
+const lines=E.map(([k,v])=>`<p class="bl">${v[0]==v[1]?'✅':v[0]?'🟠':'❌'} ${TN[k.slice(0,-1)]}${FS[k.slice(-1)]?' · '+FS[k.slice(-1)]:''} : ${v[0]}/${v[1]}</p>`).join('');
+let h=`<h2>${te?'Ton profil':'Série terminée'}</h2><div class="card"><p class="score">${S.sc} / ${N}</p>${lines}${miss.length?`<p><b>À revoir :</b> ${miss.join(' ; ')}</p>`:''}`;
+if(te){const w=E.sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1])[0],weak=w[1][0]<w[1][1];
+h+=`<p><b>Niveau conseillé :</b> ${S.lvl} (${['QCM','remettre dans l’ordre','écrire sans aide'][S.lvl-1]})</p>`;
+h+=weak?`<p><b>À travailler en priorité :</b> ${TN[w[0].slice(0,-1)]} · ${FS[w[0].slice(-1)]}</p><button class="big" onclick="go(${{be:3,reg:0,irr:1}[w[0].slice(0,-1)]},'${w[0].slice(-1)}')">Commencer</button>`:`<p>Tout est solide ! 🎉</p><button class="big" onclick="go(5,'m')">Tout mélangé</button>`}
+else h+=`<p>${S.sc==N?'Parfait ! 🎉':S.sc>=7?'Très bien !':'Continue, tu progresses !'}</p><button class="big" onclick="${S.cust?`goC(${S.idx})`:`go(${S.idx},'${S.fm}')`}">Refaire une série</button><button class="big alt" onclick="menu()">Autre section</button>`;
+app(h+`<button class="lnk" onclick="bilan()">Mon bilan</button> <button class="lnk" onclick="home()">Accueil</button></div>`)}
+function bilan(){const E=Object.entries(D.sc),w=E.filter(([k,v])=>v[1]&&v[0]/v[1]<.6).map(e=>nm(e[0])),
+txt=`Séries : ${D.n} | Aides : ${D.aide}\nScores : ${E.map(([k,v])=>nm(k)+' '+v[0]+'/'+v[1]).join(', ')||'aucun'}\nPoints faibles : ${w.join(', ')||'aucun'}${D.pos?`\nTest de positionnement (${D.pos.d}) : niveau conseillé ${D.pos.lvl}`:''}`;
+app(`<div class="top"><button class="lnk" onclick="home()">← Accueil</button></div><h2>Mon bilan</h2>
+${D.pos?`<p>Test de positionnement (${D.pos.d}) : niveau conseillé <b>${D.pos.lvl} · ${['QCM','Remettre en ordre','Écrire'][D.pos.lvl-1]}</b></p>`:'<p class="mut">Tu n’as pas encore fait le test de positionnement.</p>'}
+<div class="card"><p class="bl">Séries terminées : <b>${D.n}</b> · Aides utilisées : <b>${D.aide}</b></p>${E.map(([k,v])=>`<p class="bl">${nm(k)} : <b>${Math.round(100*v[0]/v[1])} %</b> (${v[0]}/${v[1]})</p>`).join('')||'<p class="mut">Aucun score pour le moment.</p>'}${w.length?`<p><b>Points faibles :</b> ${w.join(' ; ')}</p>`:''}</div>
+${histH()}${badgeH()}<p class="lab">Résumé pour ma prof :</p><textarea id="bt" readonly rows="5">${txt}</textarea><button class="big alt" id="cp">📋 Copier le résumé</button>
+<p class="mut">Ces données restent sur cet appareil et dans ce navigateur.</p><button class="lnk" id="rs">Effacer mes données</button>`);
+$('#cp').onclick=()=>{$('#bt').select();try{navigator.clipboard.writeText(txt)}catch(e){try{document.execCommand('copy')}catch(e2){}}$('#cp').textContent='✔ Copié (ou sélectionné)'};
+let c=0;$('#rs').onclick=()=>{if(!c++){$('#rs').textContent='Clique encore pour confirmer';return}D={n:0,aide:0,sc:{},hist:[],badges:[],seen:[],pos:null};sv();home()}}
+let FC;
+function fcMenu(){app(`<div class="top"><button class="lnk" onclick="home()">← Accueil</button></div><h2>Flashcards</h2>
+<button class="big" onclick="fc(0)">🦃 Vocabulaire de Thanksgiving<small>français → anglais</small></button>
+<button class="big alt" onclick="fc(1)">⚡ Verbes irréguliers<small>base → prétérit</small></button>
+<button class="big alt" onclick="fc(2)">✏️ Verbes réguliers<small>base → prétérit</small></button>`)}
+function fc(n){const v=a=>[...new Map(a.map(x=>[x.b,x])).values()].map(x=>[x.b,x.p]);
+FC={n,deck:sh(n==0?GL.map(x=>[x[1],x[2]]):v(n==1?I:R)),miss:[],i:0,ok:0,f:0};fcShow()}
+function fcShow(){const d=FC;if(d.i>=d.deck.length)return fcEnd();const c=d.deck[d.i];
+app(`<div class="top"><button class="lnk" onclick="fcMenu()">← Flashcards</button><span>${d.i+1}/${d.deck.length}</span></div>
+<div class="card fcard" id="fk"><p class="lab">${d.f?'Réponse':d.n?'Prétérit de…':'Comment dit-on en anglais ?'}</p><p class="fr big2">${d.f?c[1]:c[0]}</p>${d.f?'':'<p class="lab">Touche la carte pour la retourner</p>'}</div>
+${d.f?'<div class="row2"><button class="big alt" id="no">✘ À revoir</button><button class="big" id="yes">✔ Je savais</button></div>':''}`);
+if(!d.f)$('#fk').onclick=()=>{d.f=1;fcShow()};
+else{$('#yes').onclick=()=>{d.ok++;d.i++;d.f=0;fcShow()};$('#no').onclick=()=>{d.miss.push(c);d.i++;d.f=0;fcShow()}}}
+function fcEnd(){const d=FC;app(`<h2>Terminé !</h2><p class="score">${d.ok} / ${d.deck.length}</p>${d.miss.length?`<button class="big" onclick="FC.deck=sh(FC.miss);FC.miss=[];FC.i=0;FC.ok=0;fcShow()">Revoir les ${d.miss.length} cartes à revoir</button>`:'<p>🟢 Tu connais toutes les cartes !</p>'}<button class="big alt" onclick="fcMenu()">Autre paquet</button><button class="lnk" onclick="home()">← Accueil</button>`)}
+home();
+</script></body></html>
